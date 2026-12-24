@@ -17,7 +17,7 @@ jobs:
         shell: bash
         run: |
           set -eu
-          test "$(git rev-parse HEAD^)" = "bc9d467b7ccb016f32eac4225f4760fd9b588249"
+          test "$(git rev-parse HEAD^)" = "3c876d1cc7dca181b4ed0847d10d454ea12665c9"
           python3 - <<'PY'
           from pathlib import Path
           import re,textwrap,subprocess
@@ -87,7 +87,7 @@ jobs:
           import subprocess as sp
           r=Path.cwd()
           for f in sorted(r.glob('src/*/*/Main.java')):
-           l,i=f.parts[2:4];n=int(i[4:])
+           l,i=f.parts[-3:-1];n=int(i[4:])
            data='2020\n'*20
            if l=='lesson01':data=['','3\n2','1234','12','123321','15','5','1\n10','1 2 3','1 2 3\n2','2\n4','2 3 4'][n-1]
            if l=='lesson04':data=('3 1 4 2 5' if n==2 else '3 1 2')+'\n2'
